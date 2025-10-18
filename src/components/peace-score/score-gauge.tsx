@@ -22,6 +22,7 @@ export function ScoreGauge({ score, className }: ScoreGaugeProps) {
     const animate = () => {
       setDisplayScore(currentScore => {
         if (Math.abs(score - currentScore) < 0.5) {
+          cancelAnimationFrame(animationFrameId);
           return score;
         }
         const newScore = currentScore + (score - currentScore) * 0.1;
@@ -34,13 +35,6 @@ export function ScoreGauge({ score, className }: ScoreGaugeProps) {
   }, [score]);
   
   const strokeDashoffset = circumference - (displayScore / 100) * circumference;
-
-  const getScoreColor = (s: number) => {
-    if (s <= 24) return 'hsl(var(--destructive))';
-    if (s <= 49) return 'hsl(var(--chart-5))';
-    if (s <= 74) return 'hsl(var(--chart-4))';
-    return 'hsl(var(--chart-2))';
-  }
 
   return (
     <div
@@ -57,6 +51,13 @@ export function ScoreGauge({ score, className }: ScoreGaugeProps) {
         aria-label={`Score: ${Math.round(score)} out of 100`}
         role="img"
       >
+        <defs>
+            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="hsl(var(--destructive))" />
+                <stop offset="50%" stopColor="hsl(var(--primary))" />
+                <stop offset="100%" stopColor="hsl(var(--chart-2))" />
+            </linearGradient>
+        </defs>
         <circle
           stroke="hsl(var(--muted))"
           fill="transparent"
@@ -66,16 +67,15 @@ export function ScoreGauge({ score, className }: ScoreGaugeProps) {
           cy={radius}
         />
         <circle
-          stroke={getScoreColor(displayScore)}
+          stroke="url(#scoreGradient)"
           fill="transparent"
           strokeWidth={stroke}
           strokeDasharray={circumference + ' ' + circumference}
-          style={{ strokeDashoffset }}
+          style={{ strokeDashoffset, transition: 'stroke-dashoffset 0.35s ease-out' }}
           strokeLinecap="round"
           r={normalizedRadius}
           cx={radius}
           cy={radius}
-          className="transition-[stroke] duration-500"
         />
       </svg>
       <div className="absolute flex flex-col items-center justify-center">
