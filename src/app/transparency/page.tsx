@@ -42,7 +42,7 @@ export default function TransparencyPage() {
                             <h3 className="text-xl font-bold">Mukesh Kumar Yogi</h3>
                             <BadgeCheck className="h-6 w-6 text-blue-500" />
                         </div>
-                        <p className="text-muted-foreground">This tool was built by Mukesh Kumar Yogi.</p>
+                        <p className="text-muted-foreground">This tool was built by Mukesh Kumar Yogi, a passionate developer dedicated to creating tools that promote digital well-being.</p>
                     </div>
                 </div>
             </div>
