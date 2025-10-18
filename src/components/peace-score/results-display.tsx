@@ -30,6 +30,10 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
           url: shareUrl,
         });
       } catch (error) {
+        // Don't show an error if the user cancels the share dialog
+        if ((error as DOMException)?.name === 'AbortError') {
+          return;
+        }
         console.error('Error sharing:', error);
         toast({
           title: 'Error',
