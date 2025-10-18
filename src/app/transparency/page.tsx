@@ -34,15 +34,15 @@ export default function TransparencyPage() {
                 <h2 className="text-2xl font-semibold text-foreground mb-4">The Creator</h2>
                 <div className="flex items-center gap-4 rounded-lg border bg-card p-4">
                     <Avatar className="h-16 w-16">
-                        <AvatarImage src="https://picsum.photos/seed/creator/128/128" alt="Creator's Photo" data-ai-hint="portrait person" />
-                        <AvatarFallback>CU</AvatarFallback>
+                        <AvatarImage src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_BXmz0vq7Ke0_UTIVGnKxrlFUXzOU9jyv-EDwrtzR8Ib06sqbdm6D3BQMjOv4LHWhDjSi1G_9ELzDPOpGjm3U2GRNnRLc9-m4Sa_I-ByjJkXpuSHnaVwEWKCWRAS1vSdigM4mnvaEJttvytp-Anlb2-bndXVuhsTEXS3k94F-47EgnQVggQMtk_PYmmyB/s320/Mukesh%20Kumar%20Yogi.jpg" alt="Mukesh Kumar Yogi's Photo" data-ai-hint="portrait person" />
+                        <AvatarFallback>MKY</AvatarFallback>
                     </Avatar>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h3 className="text-xl font-bold">A Creative User</h3>
+                            <h3 className="text-xl font-bold">Mukesh Kumar Yogi</h3>
                             <BadgeCheck className="h-6 w-6 text-blue-500" />
                         </div>
-                        <p className="text-muted-foreground">This tool was built based on a detailed and creative prompt by a visionary user.</p>
+                        <p className="text-muted-foreground">This tool was built by Mukesh Kumar Yogi.</p>
                     </div>
                 </div>
             </div>
