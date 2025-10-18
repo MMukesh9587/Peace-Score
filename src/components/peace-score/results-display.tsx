@@ -4,8 +4,9 @@ import type { PeaceScoreResult, Recommendation } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ScoreGauge } from './score-gauge';
-import { ArrowLeft, Lightbulb } from 'lucide-react';
+import { ArrowLeft, Lightbulb, Share2 } from 'lucide-react';
 import { Skeleton } from '../ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
 
 type ResultsDisplayProps = {
   scoreResult: PeaceScoreResult;
@@ -15,6 +16,45 @@ type ResultsDisplayProps = {
 
 export default function ResultsDisplay({ scoreResult, recommendations, onReset }: ResultsDisplayProps) {
   const { score, category, emoji } = scoreResult;
+  const { toast } = useToast();
+
+  const handleShare = async () => {
+    const shareText = `My Peace Score is ${score} ${emoji} — check yours!`;
+    const shareUrl = window.location.href;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Peace Score',
+          text: shareText,
+          url: shareUrl,
+        });
+      } catch (error) {
+        console.error('Error sharing:', error);
+        toast({
+          title: 'Error',
+          description: 'Could not share results.',
+          variant: 'destructive',
+        });
+      }
+    } else {
+      // Fallback for browsers that don't support Web Share API
+      try {
+        await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+        toast({
+          title: 'Copied to Clipboard',
+          description: 'Share text copied. You can now paste it in any app.',
+        });
+      } catch (error) {
+        toast({
+          title: 'Error',
+          description: 'Could not copy to clipboard.',
+          variant: 'destructive',
+        });
+      }
+    }
+  };
+
 
   return (
     <div className="w-full space-y-8 animate-in fade-in duration-500">
@@ -27,10 +67,16 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-8">
           <ScoreGauge score={score} />
-          <Button onClick={onReset} variant="outline">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Calculate Again
-          </Button>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Button onClick={onReset} variant="outline">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Calculate Again
+            </Button>
+            <Button onClick={handleShare}>
+              <Share2 className="mr-2 h-4 w-4" />
+              Share Results
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
