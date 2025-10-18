@@ -12,6 +12,9 @@ export function Footer() {
           <Link href="/privacy" className="hover:text-foreground hover:underline">
             Privacy Policy
           </Link>
+          <Link href="/sitemap" className="hover:text-foreground hover:underline">
+            Sitemap
+          </Link>
         </div>
       </div>
     </footer>
