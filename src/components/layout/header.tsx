@@ -13,12 +13,12 @@ export function Header() {
           </h1>
         </Link>
         <nav>
-          <Link href="/" passHref>
-            <Button variant="ghost">
+          <Button variant="ghost" asChild>
+            <Link href="/">
               <Home className="mr-2 h-4 w-4" />
               Home
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </nav>
       </div>
     </header>
