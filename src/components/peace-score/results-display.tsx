@@ -19,7 +19,7 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
   const { toast } = useToast();
 
   const handleShare = async () => {
-    const shareText = `My Peace Score is ${score} ${emoji} — check yours!`;
+    const shareText = `My Peace Score is ${score}/100 (${category} ${emoji}). Check yours!`;
     const shareUrl = window.location.href;
 
     if (navigator.share) {
