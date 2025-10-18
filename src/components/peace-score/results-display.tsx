@@ -31,7 +31,6 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
         });
       } catch (error) {
         if ((error as DOMException)?.name !== 'AbortError') {
-          // Log only if it's not a user cancellation
           console.error('Share API error:', error);
           toast({
             title: 'Sharing failed',
@@ -39,7 +38,6 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
             variant: 'destructive',
           });
         }
-        // Do nothing if user cancelled the share (AbortError)
       }
     } else {
       // Fallback for browsers that don't support Web Share API
