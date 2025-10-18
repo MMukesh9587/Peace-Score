@@ -7,6 +7,7 @@ function clamp(v: number, a: number, b: number): number {
 export function calculatePeaceScore(data: PeaceScoreInput): PeaceScoreResult {
   const { screenTimeMinutes, socialMinutes, notificationsCount, pickups, sleepHours, focusBlocks } = data;
 
+  // Normalize each metric to 0–100 (higher = better mostly, but some inverse)
   const subScores: SubScores = {
     screenTime: clamp(100 - (screenTimeMinutes / 840) * 100, 0, 100),
     socialTime: clamp(100 - (socialMinutes / Math.max(1, screenTimeMinutes)) * 120, 0, 100),
@@ -16,6 +17,7 @@ export function calculatePeaceScore(data: PeaceScoreInput): PeaceScoreResult {
     focus: clamp((focusBlocks / 120) * 100, 0, 100),
   };
 
+  // Weights (tunable)
   const weights = {
     screenTime: 0.20,
     socialTime: 0.18,
@@ -25,6 +27,7 @@ export function calculatePeaceScore(data: PeaceScoreInput): PeaceScoreResult {
     focus: 0.15,
   };
 
+  // Peace Score (0–100)
   const score = Math.round(
     subScores.screenTime * weights.screenTime +
     subScores.socialTime * weights.socialTime +
@@ -37,6 +40,7 @@ export function calculatePeaceScore(data: PeaceScoreInput): PeaceScoreResult {
   let category: PeaceScoreResult['category'];
   let emoji: PeaceScoreResult['emoji'];
 
+  // Category
   if (score <= 24) {
     category = 'Overloaded';
     emoji = '😵';
