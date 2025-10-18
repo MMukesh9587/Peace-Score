@@ -30,14 +30,17 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
           url: shareUrl,
         });
       } catch (error) {
-        if ((error as DOMException)?.name !== 'AbortError') {
-          console.error('Share API error:', error);
-          toast({
-            title: 'Sharing failed',
-            description: 'Could not share results at this time.',
-            variant: 'destructive',
-          });
+        // We ignore the error if the user cancels the share dialog.
+        if ((error as DOMException)?.name === 'AbortError') {
+          return;
         }
+
+        // For other errors, we show a toast notification.
+        toast({
+          title: 'Sharing failed',
+          description: 'Could not share results at this time.',
+          variant: 'destructive',
+        });
       }
     } else {
       // Fallback for browsers that don't support Web Share API
