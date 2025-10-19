@@ -54,6 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable}`}>
       <head>
+        <meta name="google-site-verification" content="b3sR0RVRAR-fGVCbRdHLjUGLMl_p6uUiWodhrQcDx0U" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
