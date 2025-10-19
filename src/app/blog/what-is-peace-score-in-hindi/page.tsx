@@ -3,9 +3,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
-import { ArrowLeft, UserCircle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export const metadata: Metadata = {
   title: 'Peace Score क्या है? - डिजिटल तनाव कम करने का आपका तरीका',
@@ -100,7 +99,6 @@ export default function BlogPostPage() {
             <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground mb-4">{blogPost.title}</h1>
             <div className="flex items-center gap-4 text-muted-foreground text-sm">
                 <div className='flex items-center gap-2'>
-                    <UserCircle className="h-5 w-5" />
                     <span>{blogPost.author}</span>
                 </div>
                 <span>{blogPost.date}</span>
@@ -145,7 +143,7 @@ export default function BlogPostPage() {
       <Card className="mt-12">
         <CardContent className="p-6">
             <div className="flex items-center gap-4">
-                <UserCircle className="h-16 w-16 text-muted-foreground" />
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className="h-16 w-16" fill="hsl(var(--primary))"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path fill="none" d="M0 0H24V24H0z"></path> <path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5-1.978-1.187-7.084-3.937-9.132-8.5h4.698l.934-1.556 3 5L13.566 13H17v-2h-4.566l-.934 1.556-3-5L6.434 11H2.21C2.074 10.363 2 9.696 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2z"></path> </g> </g></svg>
                 <div>
                     <h3 className="text-xl font-bold">{blogPost.author}</h3>
                     <p className="text-muted-foreground">The Peace Score team is dedicated to helping people find a healthier relationship with technology through insightful tools and content.</p>
