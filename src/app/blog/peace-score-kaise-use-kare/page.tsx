@@ -21,7 +21,7 @@ const blogPost = {
   slug: 'peace-score-kaise-use-kare',
   title: 'Peace Score का उपयोग कैसे करें: एक स्टेप-बाय-स्टेप गाइड',
   description: 'Peace Score एक शक्तिशाली टूल है जो आपको अपनी डिजिटल आदतों को समझने और सुधारने में मदद करता है। यह गाइड आपको बताएगी कि आप इसका अधिकतम लाभ कैसे उठा सकते हैं।',
-  date: 'October 25, 2024',
+  date: 'October 19, 2025',
   author: 'Peace Score Team',
   imageId: 'blog-peace-score-guide',
   content: [
@@ -199,5 +199,3 @@ export default function BlogPostPage() {
     </div>
   );
 }
-
-    

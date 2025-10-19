@@ -21,7 +21,7 @@ const blogPost = {
   slug: 'benefits-of-using-peace-score',
   title: 'Peace Score इस्तेमाल करने के 5 बड़े फायदे',
   description: 'डिजिटल दुनिया में संतुलन बनाना मुश्किल हो सकता है। Peace Score एक फ्री टूल है जो आपकी मदद करता है। यहाँ इसके इस्तेमाल के 5 प्रमुख फायदे दिए गए हैं:',
-  date: 'October 28, 2024',
+  date: 'October 19, 2025',
   author: 'Peace Score Team',
   imageId: 'blog-benefits-of-peace-score',
   content: [

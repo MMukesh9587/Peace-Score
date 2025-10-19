@@ -21,7 +21,7 @@ const blogPost = {
   slug: 'what-is-peace-score-in-hindi',
   title: 'Peace Score क्या है और यह आपके डिजिटल जीवन को कैसे सुधार सकता है?',
   description: 'आज की डिजिटल दुनिया में, जहां हमारा जीवन स्मार्टफोन, सोशल मीडिया और अनगिनत नोटिफिकेशन से घिरा हुआ है, मानसिक शांति पाना एक चुनौती बन गया है। Peace Score एक ऐसा टूल है जो आपको यह समझने में मदद करता है कि आपकी डिजिटल आदतें आपके मानसिक स्वास्थ्य पर कैसा प्रभाव डाल रही हैं।',
-  date: 'October 21, 2024',
+  date: 'October 19, 2025',
   author: 'Peace Score Team',
   imageId: 'blog-what-is-peace-score',
   content: [
