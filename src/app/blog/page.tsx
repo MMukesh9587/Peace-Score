@@ -22,7 +22,7 @@ const dummyPosts = [
     date: 'October 10, 2024',
   },
   {
-    slug nocturnal-screen-time',
+    slug: 'nocturnal-screen-time',
     title: 'The Impact of Nocturnal Screen Time on Sleep Quality',
     description: 'Discover how blue light from screens before bed disrupts your sleep cycle and what you can do about it. Simple changes can lead to a more restful night.',
     date: 'October 5, 2024',
