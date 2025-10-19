@@ -12,6 +12,7 @@ const pages = [
   { href: '/', title: 'Home', description: 'Calculate your digital wellness score.' },
   { href: '/transparency', title: 'About & Transparency', description: 'Learn how the Peace Score is calculated.' },
   { href: '/privacy', title: 'Privacy Policy', description: 'Read our commitment to your privacy.' },
+  { href: '/contact', title: 'Contact Us', description: 'Get in touch with us.' },
 ];
 
 export default function SitemapPage() {

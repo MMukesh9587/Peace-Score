@@ -24,6 +24,12 @@ export function GET(): NextResponse {
       priority: 0.8,
     },
     {
+      url: `${siteUrl}/contact`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.7,
+    },
+    {
       url: `${siteUrl}/sitemap`,
       lastModified: new Date(),
       changeFrequency: 'daily',
