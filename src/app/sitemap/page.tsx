@@ -19,7 +19,7 @@ export default function SitemapPage() {
     <div className="container mx-auto max-w-4xl px-4 py-8 md:py-12">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline text-3xl">Sitemap</CardTitle>
+          <CardTitle as="h1" className="font-headline text-3xl">Sitemap</CardTitle>
           <p className="text-muted-foreground">A complete list of pages on our site.</p>
         </CardHeader>
         <CardContent>

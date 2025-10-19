@@ -20,30 +20,27 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
 
   const handleShare = async () => {
     const shareText = `My Peace Score is ${score}/100 (${category} ${emoji}). Check yours!`;
-    const shareUrl = window.location.href;
+    const shareUrl = window.location.origin;
 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Peace Score',
+          title: 'My Peace Score',
           text: shareText,
           url: shareUrl,
         });
       } catch (error) {
-        // We can safely ignore this error, as it's most likely caused
-        // by the user cancelling the share dialog.
+        // Silently fail if user cancels share dialog
       }
     } else {
-      // Fallback for browsers that don't support Web Share API
       try {
         await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
         toast({
           title: 'Copied to Clipboard',
           description: 'Share text copied. You can now paste it in any app.',
         });
-      } catch (error) {
-        // Fallback for browsers that don't support clipboard API
-        // In this case, we don't show an error toast to avoid annoying the user.
+      } catch (err) {
+        // Silently fail if clipboard is not supported
       }
     }
   };
@@ -53,7 +50,7 @@ export default function ResultsDisplay({ scoreResult, recommendations, onReset }
     <div className="w-full space-y-8 animate-in fade-in duration-500">
       <Card>
         <CardHeader className="items-center text-center">
-          <CardTitle className="font-headline text-3xl">Your Peace Score</CardTitle>
+          <CardTitle as="h1" className="font-headline text-3xl">Your Peace Score</CardTitle>
           <CardDescription className="text-lg">
             {category} {emoji}
           </CardDescription>

@@ -75,7 +75,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle className="font-headline text-3xl">Check Your Peace Score</CardTitle>
+        <CardTitle as="h1" className="font-headline text-3xl">Check Your Peace Score</CardTitle>
         <CardDescription>
           Answer a few questions about your digital habits to get your score and personalized tips.
         </CardDescription>
