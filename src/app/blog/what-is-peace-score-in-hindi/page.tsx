@@ -1,9 +1,9 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { placeholderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, UserCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
@@ -24,6 +24,10 @@ const blogPost = {
   author: 'Peace Score Team',
   imageId: 'blog-what-is-peace-score',
   content: [
+    {
+      type: 'paragraph',
+      text: 'आज की डिजिटल दुनिया में, जहां हमारा जीवन स्मार्टफोन, सोशल मीडिया और अनगिनत नोटिफिकेशन से घिरा हुआ है, मानसिक शांति पाना एक चुनौती बन गया है। Peace Score एक ऐसा टूल है जो आपको यह समझने में मदद करता है कि आपकी डिजिटल आदतें आपके मानसिक स्वास्थ्य पर कैसा प्रभाव डाल रही हैं।'
+    },
     {
       type: 'paragraph',
       text: 'Peace Score 0 से 100 तक का एक अंक है जो आपकी डिजिटल सेहत को मापता है। यह स्कोर छह प्रमुख कारकों पर आधारित होता है:'
@@ -91,46 +95,52 @@ export default function BlogPostPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostSchema) }}
       />
       <article>
-        <Card>
-          {image && (
-            <div className="relative h-64 w-full rounded-t-lg overflow-hidden">
-              <Image
-                src={image.imageUrl}
-                alt={blogPost.title}
-                data-ai-hint={image.imageHint}
-                fill
-                className="object-cover"
-                priority
-              />
+        <header className="mb-8">
+            <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground mb-4">{blogPost.title}</h1>
+            <div className="flex items-center gap-4 text-muted-foreground text-sm">
+                <div className='flex items-center gap-2'>
+                    <UserCircle className="h-5 w-5" />
+                    <span>{blogPost.author}</span>
+                </div>
+                <span>{blogPost.date}</span>
             </div>
-          )}
-          <CardHeader className="text-center">
-            <CardTitle as="h1" className="font-headline text-3xl md:text-4xl">{blogPost.title}</CardTitle>
-            <CardDescription className="mt-2">{blogPost.date}</CardDescription>
-             <p className="text-muted-foreground pt-2">{blogPost.description}</p>
-          </CardHeader>
-          <CardContent className="prose prose-lg mx-auto max-w-full text-foreground/90 prose-headings:text-foreground prose-strong:text-foreground">
-            {blogPost.content.map((block, index) => {
-              if (block.type === 'paragraph') {
-                return <p key={index}>{block.text}</p>;
-              }
-              if (block.type === 'heading') {
-                return <h2 key={index} className="font-headline text-2xl font-bold">{block.text}</h2>;
-              }
-              if (block.type === 'list') {
-                return (
-                  <ul key={index} className="list-disc space-y-2 pl-5">
-                    {block.items.map((item, i) => (
-                      <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
-                    ))}
-                  </ul>
-                );
-              }
-              return null;
-            })}
-          </CardContent>
-        </Card>
+        </header>
+
+        {image && (
+          <div className="relative h-64 w-full rounded-lg overflow-hidden mb-8">
+            <Image
+              src={image.imageUrl}
+              alt={blogPost.title}
+              data-ai-hint={image.imageHint}
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
+        
+        <div className="prose prose-lg mx-auto max-w-full text-foreground/90 prose-headings:text-foreground prose-strong:text-foreground">
+          {blogPost.content.map((block, index) => {
+            if (block.type === 'paragraph') {
+              return <p key={index}>{block.text}</p>;
+            }
+            if (block.type === 'heading') {
+              return <h2 key={index} className="font-headline text-2xl font-bold">{block.text}</h2>;
+            }
+            if (block.type === 'list') {
+              return (
+                <ul key={index} className="list-disc space-y-2 pl-5">
+                  {block.items.map((item, i) => (
+                    <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
+                  ))}
+                </ul>
+              );
+            }
+            return null;
+          })}
+        </div>
       </article>
+
       <div className="mt-8 text-center">
           <Button asChild variant="outline">
               <Link href="/blog">
