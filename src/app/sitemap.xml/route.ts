@@ -41,7 +41,13 @@ export function GET(): NextResponse {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap
   .map((route) => {
-    const lastModified = route.lastModified instanceof Date ? route.lastModified.toISOString() : new Date().toISOString();
+    if (!route.url) {
+      return '';
+    }
+    const lastModified = route.lastModified instanceof Date 
+      ? route.lastModified.toISOString() 
+      : new Date().toISOString();
+      
     return `
   <url>
     <loc>${route.url}</loc>
