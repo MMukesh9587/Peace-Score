@@ -1,4 +1,4 @@
-import { HeartPulse, Home } from 'lucide-react';
+import { HeartPulse, Home, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
@@ -12,11 +12,17 @@ export function Header() {
             Peace Score
           </h1>
         </Link>
-        <nav>
+        <nav className="flex items-center gap-2">
           <Button variant="ghost" asChild>
             <Link href="/">
               <Home className="mr-2 h-4 w-4" />
               Home
+            </Link>
+          </Button>
+          <Button variant="ghost" asChild>
+            <Link href="/blog">
+              <Newspaper className="mr-2 h-4 w-4" />
+              Blog
             </Link>
           </Button>
         </nav>

@@ -12,6 +12,12 @@ export function GET(): NextResponse {
       priority: 1,
     },
     {
+      url: `${siteUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
       url: `${siteUrl}/transparency`,
       lastModified: new Date(),
       changeFrequency: 'daily',
