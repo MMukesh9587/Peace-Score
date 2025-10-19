@@ -16,6 +16,13 @@ const getPlaceholderImage = (id: string) => {
 
 const dummyPosts = [
   {
+    slug: 'what-is-peace-score-in-hindi',
+    title: 'Peace Score क्या है और यह आपके डिजिटल जीवन को कैसे सुधार सकता है?',
+    description: 'जानें कि Peace Score कैसे आपके डिजिटल तनाव को मापता है और संतुलन खोजने में आपकी मदद करता है।',
+    date: 'October 21, 2024',
+    imageId: 'blog-what-is-peace-score',
+  },
+  {
     slug: 'benefits-of-digital-detox',
     title: 'The Surprising Benefits of a Digital Detox',
     description: 'Learn how taking a break from your devices can improve your mental health, sleep, and focus. We explore the science behind it and offer practical tips to get started.',
@@ -50,7 +57,7 @@ export default function BlogPage() {
           const image = getPlaceholderImage(post.imageId);
           return (
             <Card key={post.slug} className="flex flex-col overflow-hidden transition-all hover:shadow-lg">
-              <Link href={`/blog/#`} className="flex h-full flex-col">
+              <Link href={`/blog/${post.slug}`} className="flex h-full flex-col">
                 <div className="relative h-48 w-full">
                   {image && (
                     <Image
