@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { MetadataRoute } from 'next';
 
-export function GET(): NextResponse<MetadataRoute.Sitemap> {
-  // TODO: Replace with your actual domain when you deploy
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://your-domain.com';
+export function GET(): NextResponse {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://peacescore.netlify.app';
 
   const sitemap: MetadataRoute.Sitemap = [
     {
@@ -31,25 +30,26 @@ export function GET(): NextResponse<MetadataRoute.Sitemap> {
       priority: 0.5,
     },
   ];
-  
-  return new NextResponse(
-    `<?xml version="1.0" encoding="UTF-8" ?>
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map(
-  (route) => `
+${sitemap
+  .map((route) => {
+    const lastModified = route.lastModified instanceof Date ? route.lastModified.toISOString() : new Date().toISOString();
+    return `
   <url>
-    <url>${route.url}</url>
-    <lastmod>${route.lastModified instanceof Date ? route.lastModified.toISOString() : new Date().toISOString()}</lastmod>
+    <loc>${route.url}</loc>
+    <lastmod>${lastModified}</lastmod>
     <changefreq>${route.changeFrequency}</changefreq>
     <priority>${route.priority}</priority>
-  </url>
-`
-).join('')}
-</urlset>`,
-    {
-      headers: {
-        'Content-Type': 'application/xml; charset=utf-8',
-      },
-    }
-  );
+  </url>`;
+  })
+  .join('')}
+</urlset>`;
+
+  return new NextResponse(sitemapXml, {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+    },
+  });
 }

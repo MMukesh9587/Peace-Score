@@ -2,8 +2,7 @@ import { NextResponse } from 'next/server';
 import { type MetadataRoute } from 'next';
 
 export function GET(): NextResponse {
-  // TODO: Replace with your actual domain when you deploy
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://your-domain.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://peacescore.netlify.app';
 
   const robots: MetadataRoute.Robots = {
     rules: {
