@@ -1,5 +1,4 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -77,9 +76,6 @@ export default function BlogPage() {
                   <CardContent className="mt-4 flex-1 p-0">
                     <p className="text-muted-foreground">{post.description}</p>
                   </CardContent>
-                  <div className="mt-6 flex items-center font-semibold text-primary">
-                    Read More <ArrowRight className="ml-2 h-4 w-4" />
-                  </div>
                 </div>
               </Link>
             </Card>
