@@ -49,7 +49,7 @@ export default function TransparencyPage() {
                 <h2 className="text-2xl font-semibold text-foreground mb-4">The Creator</h2>
                 <div className="flex items-center gap-4 rounded-lg border bg-card p-4">
                     <Avatar className="h-16 w-16">
-                        <AvatarImage src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_BXmz0vq7Ke0_UTIVGnKxrlFUXzOU9jyv-EDwrtzR8Ib06sqbdm6D3BQMjOv4LHWhDjSi1G_9ELzDPOpGjm3U2GRNnRLc9-m4Sa_I-ByjJkXpuSHnaVwEWKCWRAS1vSdigM4mnvaEJttvytp-Anlb2-bndXVuhsTEXS3k94F-47EgnQVggQMtk_PYmmyB/s320/Mukesh%20Kumar%2-bndXVuhsTEXS3k94F-47EgnQVggQMtk_PYmmyB/s320/Mukesh%20Kumar%20Yogi.jpg" alt="Mukesh Kumar Yogi, creator of Peace Score" data-ai-hint="portrait person" />
+                        <AvatarImage src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_BXmz0vq7Ke0_UTIVGnKxrlFUXzOU9jyv-EDwrtzR8Ib06sqbdm6D3BQMjOv4LHWhDjSi1G_9ELzDPOpGjm3U2GRNnRLc9-m4Sa_I-ByjJkXpuSHnaVwEWKCWRAS1vSdigM4mnvaEJttvytp-Anlb2-bndXVuhsTEXS3k94F-47EgnQVggQMtk_PYmmyB/s320/Mukesh%20Kumar%20Yogi.jpg" alt="Mukesh Kumar Yogi, creator of Peace Score" data-ai-hint="portrait person" />
                         <AvatarFallback>MKY</AvatarFallback>
                     </Avatar>
                     <div>
