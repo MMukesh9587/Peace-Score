@@ -100,6 +100,7 @@ export default function BlogPostPage() {
             <div className="flex items-center gap-4 text-muted-foreground text-sm">
                 <div className='flex items-center gap-2'>
                     <span>{blogPost.author}</span>
+                    <BadgeCheck className="h-4 w-4 text-blue-500" />
                 </div>
                 <span>{blogPost.date}</span>
             </div>
