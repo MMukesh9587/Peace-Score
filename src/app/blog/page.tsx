@@ -71,8 +71,8 @@ export default function BlogPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <CardHeader className="p-0">
-                    <CardDescription>{post.date}</CardDescription>
-                    <CardTitle as="h2" className="mt-2 text-xl">{post.title}</CardTitle>
+                    <CardTitle as="h2" className="text-xl">{post.title}</CardTitle>
+                    <CardDescription className="mt-2">{post.date}</CardDescription>
                   </CardHeader>
                   <CardContent className="mt-4 flex-1 p-0">
                     <p className="text-muted-foreground">{post.description}</p>

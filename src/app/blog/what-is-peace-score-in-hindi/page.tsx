@@ -105,8 +105,8 @@ export default function BlogPostPage() {
             </div>
           )}
           <CardHeader className="text-center">
-            <CardDescription>{blogPost.date}</CardDescription>
             <CardTitle as="h1" className="font-headline text-3xl md:text-4xl">{blogPost.title}</CardTitle>
+            <CardDescription className="mt-2">{blogPost.date}</CardDescription>
              <p className="text-muted-foreground pt-2">{blogPost.description}</p>
           </CardHeader>
           <CardContent className="prose prose-lg mx-auto max-w-full text-foreground/90 prose-headings:text-foreground prose-strong:text-foreground">
