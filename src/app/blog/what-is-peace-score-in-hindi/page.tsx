@@ -122,14 +122,14 @@ export default function BlogPostPage() {
         <div className="prose prose-lg mx-auto max-w-full text-foreground/90 prose-headings:text-foreground prose-strong:text-foreground">
           {blogPost.content.map((block, index) => {
             if (block.type === 'paragraph') {
-              return <p key={index}>{block.text}</p>;
+              return <p key={index} className="mb-4">{block.text}</p>;
             }
             if (block.type === 'heading') {
-              return <h2 key={index} className="font-headline text-2xl font-bold">{block.text}</h2>;
+              return <h2 key={index} className="font-headline text-2xl font-bold mt-8 mb-4">{block.text}</h2>;
             }
             if (block.type === 'list') {
               return (
-                <ul key={index} className="list-disc space-y-2 pl-5">
+                <ul key={index} className="list-disc space-y-2 pl-5 my-4">
                   {block.items.map((item, i) => (
                     <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
                   ))}
