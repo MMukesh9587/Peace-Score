@@ -15,6 +15,13 @@ const getPlaceholderImage = (id: string) => {
 
 const dummyPosts = [
   {
+    slug: 'peace-score-kaise-use-kare',
+    title: 'Peace Score का उपयोग कैसे करें: एक स्टेप-बाय-स्टेप गाइड',
+    description: 'इस गाइड में जानें कि Peace Score टूल का उपयोग कैसे करें, अपने स्कोर को कैसे समझें, और अपने डिजिटल जीवन को बेहतर बनाने के लिए व्यक्तिगत सुझावों का लाभ कैसे उठाएं।',
+    date: 'October 25, 2024',
+    imageId: 'blog-peace-score-guide',
+  },
+  {
     slug: 'what-is-peace-score-in-hindi',
     title: 'Peace Score क्या है और यह आपके डिजिटल जीवन को कैसे सुधार सकता है?',
     description: 'जानें कि Peace Score कैसे आपके डिजिटल तनाव को मापता है और संतुलन खोजने में आपकी मदद करता है।',
