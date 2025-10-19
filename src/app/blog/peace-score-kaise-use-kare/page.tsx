@@ -5,6 +5,7 @@ import { placeholderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { ArrowLeft, BadgeCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { SocialShareButtons } from '@/components/social-share-buttons';
 
 export const metadata: Metadata = {
   title: 'Peace Score का उपयोग कैसे करें - स्टेप-बाय-स्टेप गाइड',
@@ -167,6 +168,8 @@ export default function BlogPostPage() {
           })}
         </div>
       </article>
+
+      <SocialShareButtons title={blogPost.title} />
 
       <Card className="mt-12">
         <CardContent className="p-6">
