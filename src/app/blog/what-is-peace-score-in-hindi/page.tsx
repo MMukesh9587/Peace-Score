@@ -5,7 +5,7 @@ import { placeholderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { ArrowLeft, UserCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export const metadata: Metadata = {
   title: 'Peace Score क्या है? - डिजिटल तनाव कम करने का आपका तरीका',
@@ -145,9 +145,7 @@ export default function BlogPostPage() {
       <Card className="mt-12">
         <CardContent className="p-6">
             <div className="flex items-center gap-4">
-                <Avatar className="h-16 w-16">
-                    <AvatarFallback>PS</AvatarFallback>
-                </Avatar>
+                <UserCircle className="h-16 w-16 text-muted-foreground" />
                 <div>
                     <h3 className="text-xl font-bold">{blogPost.author}</h3>
                     <p className="text-muted-foreground">The Peace Score team is dedicated to helping people find a healthier relationship with technology through insightful tools and content.</p>
