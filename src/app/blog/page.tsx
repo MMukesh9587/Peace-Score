@@ -15,6 +15,13 @@ const getPlaceholderImage = (id: string) => {
 
 const dummyPosts = [
   {
+    slug: 'benefits-of-using-peace-score',
+    title: 'Peace Score इस्तेमाल करने के 5 बड़े फायदे',
+    description: 'जानें कि Peace Score टूल कैसे आपकी डिजिटल आदतों को सुधारने, तनाव कम करने, और फोकस बढ़ाने में मदद कर सकता है।',
+    date: 'October 28, 2024',
+    imageId: 'blog-benefits-of-peace-score',
+  },
+  {
     slug: 'peace-score-kaise-use-kare',
     title: 'Peace Score का उपयोग कैसे करें: एक स्टेप-बाय-स्टेप गाइड',
     description: 'इस गाइड में जानें कि Peace Score टूल का उपयोग कैसे करें, अपने स्कोर को कैसे समझें, और अपने डिजिटल जीवन को बेहतर बनाने के लिए व्यक्तिगत सुझावों का लाभ कैसे उठाएं।',

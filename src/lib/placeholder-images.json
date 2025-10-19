@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "blog-benefits-of-peace-score",
+      "description": "A person feeling calm and focused while using a laptop.",
+      "imageUrl": "https://images.unsplash.com/photo-1586339949916-3e9457bef6d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwd2VsbG5lc3N8ZW58MHx8fHwxNzYwODU1MjE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital wellness"
+    },
+    {
       "id": "blog-peace-score-guide",
       "description": "A step-by-step guide illustration for using a digital tool.",
       "imageUrl": "https://images.unsplash.com/photo-1719936791147-d960cde9304d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxndWlkZSUyMHR1dG9yaWFsfGVufDB8fHx8MTc2MDg1NTI3NHww&ixlib=rb-4.1.0&q=80&w=1080",

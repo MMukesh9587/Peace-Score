@@ -18,6 +18,12 @@ export function GET(): NextResponse {
       priority: 0.9,
     },
     {
+      url: `${siteUrl}/blog/benefits-of-using-peace-score`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${siteUrl}/blog/peace-score-kaise-use-kare`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
