@@ -1,10 +1,11 @@
-import { type MetadataRoute } from 'next';
+import { NextResponse } from 'next/server';
+import type { MetadataRoute } from 'next';
 
-export function GET(): MetadataRoute.Sitemap {
+export function GET(): NextResponse<MetadataRoute.Sitemap> {
   // TODO: Replace with your actual domain when you deploy
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://your-domain.com';
 
-  return [
+  const sitemap: MetadataRoute.Sitemap = [
     {
       url: siteUrl,
       lastModified: new Date(),
@@ -30,4 +31,25 @@ export function GET(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
   ];
+  
+  return new NextResponse(
+    `<?xml version="1.0" encoding="UTF-8" ?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map(
+  (route) => `
+  <url>
+    <url>${route.url}</url>
+    <lastmod>${route.lastModified instanceof Date ? route.lastModified.toISOString() : new Date().toISOString()}</lastmod>
+    <changefreq>${route.changeFrequency}</changefreq>
+    <priority>${route.priority}</priority>
+  </url>
+`
+).join('')}
+</urlset>`,
+    {
+      headers: {
+        'Content-Type': 'application/xml; charset=utf-8',
+      },
+    }
+  );
 }
